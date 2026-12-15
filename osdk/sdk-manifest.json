@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIso3166Kaz",
+  "ontologySha256": "e693cbc1992364d986b6a816a3c46cdf6c7ed10a398ce9b192fb5c7ceabcee36",
+  "ontologyMetadataSha256": "ce417f5857c7e2e17bb6f4d21f4e576acc86664ff7fe71168cedb25710b96597",
+  "sdkTreeSha256": "79e168ba099172c7189a036ec70848d0b753fdd31dfcc10961e50e3b97527d06",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6bc8e47b41f5873fa62413527896533abec0dc361d4f6363ed1a7048fe9420ad"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "eb4f2af4d7324f6afb816a0e5b2941f7dfd7806ef35c70132f568324f72c44d2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5d371c9c93c37b67ff534a31b4ad38c9f419a4313bc087912d47d2f6148c8691"
+    },
+    {
+      "path": "sdk/ontology/actions/approvePhaseTransition.ts",
+      "sha256": "f9b5c098d4d8057165253210e4e75d639be8be8af38838d606f86eca2c818c2b"
+    },
+    {
+      "path": "sdk/ontology/actions/flagBinUnverified.ts",
+      "sha256": "84295d366cb86c2ed009ac1fe6672a01ea3de84559260d3a2055a66e5c4428f2"
+    },
+    {
+      "path": "sdk/ontology/actions/recordCultureEntry.ts",
+      "sha256": "6f13e483f1e981be388125115a519c5532d030f935093358965244ac149848b4"
+    },
+    {
+      "path": "sdk/ontology/actions/submitEngagement.ts",
+      "sha256": "567851bfa47935cb53d35091ada5d5f38c35dc804a72034c51e4a6c8143ebad7"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyKzEntity.ts",
+      "sha256": "9d9a67ee0db354363560064502200cec85e30e2e4847ed653d68ec020389e2bf"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a5e599d884306290d68b3c856e6a9ddf418b4e41738502b26d3c019ecf29714c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9c2f6d01e31070df12c47ea0d80a34dc76fb057cafb20de8d49a7f09c3e5abd5"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceCheck.ts",
+      "sha256": "e27f3eb82362b06bc97e117acc35ae4b492e4c41edbebc4c417f9ac5488dd887"
+    },
+    {
+      "path": "sdk/ontology/objects/CultureCatalogEntry.ts",
+      "sha256": "0acdbfc05313cf948077592d0facf12b11ac0b5c729bed4237882e89e416fccb"
+    },
+    {
+      "path": "sdk/ontology/objects/EngagementRecord.ts",
+      "sha256": "981b96b80a1a419dc14d0796ae7795e70da94bfc6dd69c6f6c60c1f83e47c8cf"
+    },
+    {
+      "path": "sdk/ontology/objects/LegalEntity.ts",
+      "sha256": "b377a54df018f73aa9905e625a3568fa578705fca67cc33f6ac405734fb3ac1c"
+    },
+    {
+      "path": "sdk/ontology/objects/PhaseTransition.ts",
+      "sha256": "03b450e2dfc49db1422ab7f243a2bf01b953e6e9cb664b36988f0b87b34a8530"
+    },
+    {
+      "path": "sdk/ontology/objects/StatuteRecord.ts",
+      "sha256": "e096e9fc217a5c125dc15eb16e46507a93293d78b8f380a3d3867961af39005b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

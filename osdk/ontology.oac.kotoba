@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-kaz
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kazmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-kaz")
+  (:iri-base "https://itonami.cloud/ns/kaz-market-entry-compliance#")
+
+  (class :kaz-market-entry-compliance/EngagementRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kaz-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kaz-market-entry-compliance/entityId)
+    (:required [:kaz-market-entry-compliance/entityId :kaz-market-entry-compliance/iso3Code :kaz-market-entry-compliance/requiresKzEntity :kaz-market-entry-compliance/engagementFee :kaz-market-entry-compliance/status])
+    (:invariant "Every ComplianceCheck.evidenceUrl must be non-nil and every ComplianceCheck.retrievedAt must be non-nil before the check is considered valid")
+    (:meaning "Enforces that every compliance check must cite a source URL that was actually fetched and read on :culture/retrieved-at; no fabricated evide"))
+
+  (class :kaz-market-entry-compliance/ComplianceCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:kaz-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kaz-market-entry-compliance/entityId)
+    (:required [:kaz-market-entry-compliance/entityId :kaz-market-entry-compliance/checkName :kaz-market-entry-compliance/passed :kaz-market-entry-compliance/severity :kaz-market-entry-compliance/evidenceUrl :kaz-market-entry-compliance/retrievedAt :kaz-market-entry-compliance/checkedAt])
+    (:invariant "If EngagementRecord.requiresKzEntity is true, then at least one linked LegalEntity must have binVerified equal to true.")
+    (:meaning "Ensures that engagements declaring :requires-kz-entity? true cannot proceed to submitted status without a verified Kazakhstani legal entity."))
+
+  (class :kaz-market-entry-compliance/CultureCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:kaz-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kaz-market-entry-compliance/entityId)
+    (:required [:kaz-market-entry-compliance/entityId :kaz-market-entry-compliance/iso3Code :kaz-market-entry-compliance/category :kaz-market-entry-compliance/name :kaz-market-entry-compliance/summary :kaz-market-entry-compliance/sourceUrl :kaz-market-entry-compliance/retrievedAt])
+    (:invariant "Every CultureCatalogEntry.sourceUrl and StatuteRecord.sourceUrl must be non-nil, and their respective retrievedAt timestamps must precede or")
+    (:meaning "Guarantees that no culture or statute catalog entry exists without a spec-basis — every entry must cite a source URL that was actually fetch"))
+
+  (class :kaz-market-entry-compliance/LegalEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:kaz-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kaz-market-entry-compliance/entityId)
+    (:required [:kaz-market-entry-compliance/entityId :kaz-market-entry-compliance/bin :kaz-market-entry-compliance/legalName :kaz-market-entry-compliance/binVerified :kaz-market-entry-compliance/registrationDate :kaz-market-entry-compliance/verifiedAt])
+    (:invariant "For any EngagementRecord, the sequence of PhaseTransition.toPhase values must form a non-decreasing ordering in the defined phase lattice.")
+    (:meaning "Enforces that market-entry phase transitions follow a monotonic forward progression (draft → submitted → approved/rejected) with no backward"))
+
+  (class :kaz-market-entry-compliance/StatuteRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kaz-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kaz-market-entry-compliance/entityId)
+    (:required [:kaz-market-entry-compliance/entityId :kaz-market-entry-compliance/iso3Code :kaz-market-entry-compliance/statuteName :kaz-market-entry-compliance/sourceUrl :kaz-market-entry-compliance/retrievedAt :kaz-market-entry-compliance/specBasis])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record from the statute catalog, mirroring the culture catalog structure, keyed by uppercase ISO3, with provenance discipline requiring cited source URLs."))
+
+  (class :kaz-market-entry-compliance/PhaseTransition
+    (:extends [:kotoba/Resource])
+    (:implements [:kaz-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :kaz-market-entry-compliance/entityId)
+    (:required [:kaz-market-entry-compliance/entityId :kaz-market-entry-compliance/fromPhase :kaz-market-entry-compliance/toPhase :kaz-market-entry-compliance/transitionedAt :kaz-market-entry-compliance/initiatedBy])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A recorded transition between market-entry phases (e.g. draft → submitted → approved), tracked by the phase module."))
+
+  (relation :kaz-market-entry-compliance/engagementHasComplianceChecks
+    (:from :kaz-market-entry-compliance/EngagementRecord)
+    (:to :kaz-market-entry-compliance/ComplianceCheck)
+    (:foreign-key :kaz-market-entry-compliance/entityId))
+
+  (relation :kaz-market-entry-compliance/engagementReferencesLegalEntity
+    (:from :kaz-market-entry-compliance/EngagementRecord)
+    (:to :kaz-market-entry-compliance/LegalEntity)
+    (:foreign-key :kaz-market-entry-compliance/entityId))
+
+  (relation :kaz-market-entry-compliance/cultureCatalogEntryBelongsToCountry
+    (:from :kaz-market-entry-compliance/CultureCatalogEntry)
+    (:to :kaz-market-entry-compliance/StatuteRecord)
+    (:foreign-key :kaz-market-entry-compliance/entityId))
+
+  (relation :kaz-market-entry-compliance/engagementHasPhaseTransitions
+    (:from :kaz-market-entry-compliance/EngagementRecord)
+    (:to :kaz-market-entry-compliance/PhaseTransition)
+    (:foreign-key :kaz-market-entry-compliance/entityId))
+
+  (relation :kaz-market-entry-compliance/legalEntitySubjectToStatute
+    (:from :kaz-market-entry-compliance/LegalEntity)
+    (:to :kaz-market-entry-compliance/StatuteRecord)
+    (:foreign-key :kaz-market-entry-compliance/entityId))
+
+  (action :kaz-market-entry-compliance/verify-kz-entity
+    (:target :kaz-market-entry-compliance/LegalEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Independently verify a Kazakhstani legal entity via the :has-kz-entity? predicate, setting binVerified to true and recording the verification timestamp."))
+
+  (action :kaz-market-entry-compliance/submit-engagement
+    (:target :kaz-market-entry-compliance/EngagementRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition an engagement from draft to submitted status, triggering the full 7-check governor pipeline."))
+
+  (action :kaz-market-entry-compliance/record-culture-entry
+    (:target :kaz-market-entry-compliance/CultureCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add a new regional-culture catalog entry with mandatory source URL provenance; reject if no spec-basis exists."))
+
+  (action :kaz-market-entry-compliance/flag-bin-unverified
+    (:target :kaz-market-entry-compliance/ComplianceCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a compliance check record flagging an unverified BIN, severity 'block', for engagements that declare :requires-kz-entity? true."))
+
+  (action :kaz-market-entry-compliance/approve-phase-transition
+    (:target :kaz-market-entry-compliance/PhaseTransition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a pending market-entry phase transition, advancing the engagement to the next lifecycle phase."))
+
+)
