@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EngagementRecord } from './EngagementRecord.js';
-import type { StatuteRecord } from './StatuteRecord.js';
+import type { Iso3166KazSchemeEntry } from './Iso3166KazSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LegalEntity {
+export namespace Iso3166KazReceipt {
   export type PropertyKeys =
-    | 'bin'
-    | 'binVerified'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'legalName'
-    | 'registrationDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
     | 'verifiedAt';
 
   export interface Links {
-    readonly engagementRecord: $SingleLinkAccessor<EngagementRecord>;
-    readonly statuteRecords: StatuteRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166KazSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Bin'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bin: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BinVerified'
-     */
-    readonly binVerified: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +58,6 @@ export namespace LegalEntity {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,15 +70,39 @@ export namespace LegalEntity {
     /**
      *   property status: active
      *
-     *   display name: 'LegalName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly legalName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'ReceiptId'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace LegalEntity {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LegalEntity, LegalEntity.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166KazReceipt, Iso3166KazReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LegalEntity.Props = keyof LegalEntity.Props,
-  > = $Osdk.Instance<LegalEntity, OPTIONS, K>;
+    K extends keyof Iso3166KazReceipt.Props = keyof Iso3166KazReceipt.Props,
+  > = $Osdk.Instance<Iso3166KazReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LegalEntity.Props = keyof LegalEntity.Props,
+    K extends keyof Iso3166KazReceipt.Props = keyof Iso3166KazReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LegalEntity extends $ObjectTypeDefinition {
+export interface Iso3166KazReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LegalEntity';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166KazReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LegalEntity.ObjectSet;
-    props: LegalEntity.Props;
-    linksType: LegalEntity.Links;
-    strictProps: LegalEntity.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'LegalEntity';
-    description: 'A Kazakhstani legal entity verified via the :has-kz-entity? predicate for engagements that declare :requires-kz-entity? true.';
-    displayName: 'Kazakhstani Legal Entity';
+    objectSet: Iso3166KazReceipt.ObjectSet;
+    props: Iso3166KazReceipt.Props;
+    linksType: Iso3166KazReceipt.Links;
+    strictProps: Iso3166KazReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166KazReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-KAZ.';
+    displayName: 'ISO3166-KAZ Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,24 @@ export interface LegalEntity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      engagementRecord: $ObjectMetadata.Link<EngagementRecord, false>;
-      statuteRecords: $ObjectMetadata.Link<StatuteRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166KazSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Bin'
+       *   display name: 'CanonicalTargetId'
        */
-      bin: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BinVerified'
-       */
-      binVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +193,6 @@ export interface LegalEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,15 +205,39 @@ export interface LegalEntity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LegalName'
+       *   display name: 'OntologyVerificationState'
        */
-      legalName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'ReceiptId'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface LegalEntity extends $ObjectTypeDefinition {
        */
       verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.LegalEntity';
+    rid: 'ri.Iso3166KazReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LegalEntity = {
+export const Iso3166KazReceipt = {
   type: 'object',
-  apiName: 'LegalEntity',
+  apiName: 'Iso3166KazReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LegalEntity',
+    rid: 'ri.Iso3166KazReceipt',
   },
-} satisfies LegalEntity & { internalDoNotUseMetadata: { rid: string } } as LegalEntity;
+} satisfies Iso3166KazReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166KazReceipt;
