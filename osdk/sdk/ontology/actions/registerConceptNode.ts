@@ -8,11 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace recordCultureEntry {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    category: {
-      displayName: 'Category';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -29,12 +47,6 @@ export namespace recordCultureEntry {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,32 +59,32 @@ export namespace recordCultureEntry {
       nullable: false;
       type: 'string';
     };
-    iso3Code: {
-      displayName: 'Iso3Code';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    name: {
-      displayName: 'Name';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    retrievedAt: {
-      displayName: 'RetrievedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    sourceUrl: {
-      displayName: 'SourceUrl';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    summary: {
-      displayName: 'Summary';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,30 +104,34 @@ export namespace recordCultureEntry {
   };
 
   /**
-   * Add a new regional-culture catalog entry with mandatory source URL provenance; reject if no spec-basis exists.
+   * Deterministically register a ISO3166-KAZ concept node from the official codebook.
    */
   export interface Params {
-    readonly category: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly iso3Code: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly name: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly retrievedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceUrl?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly summary?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace recordCultureEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Add a new regional-culture catalog entry with mandatory source URL provenance; reject if no spec-basis exists.
+     * Deterministically register a ISO3166-KAZ concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: recordCultureEntry.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<recordCultureEntry.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Add a new regional-culture catalog entry with mandatory source URL provenance; reject if no spec-basis exists.
+ * Deterministically register a ISO3166-KAZ concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} category
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} iso3Code
- * @param {ActionParam.PrimitiveType<"string">} name
- * @param {ActionParam.PrimitiveType<"timestamp">} [retrievedAt]
- * @param {ActionParam.PrimitiveType<"string">} [sourceUrl]
- * @param {ActionParam.PrimitiveType<"string">} [summary]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface recordCultureEntry extends ActionDefinition<recordCultureEntry.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'recordCultureEntry';
-    description: 'Add a new regional-culture catalog entry with mandatory source URL provenance; reject if no spec-basis exists.';
-    displayName: 'Record Culture Catalog Entry';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISO3166-KAZ concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      CultureCatalogEntry: {
+      Iso3166KazConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: recordCultureEntry.ParamsDefinition;
-    rid: 'ri.action.record-culture-entry';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'record-culture-entry';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: recordCultureEntry.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'recordCultureEntry';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'record-culture-entry';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const recordCultureEntry: recordCultureEntry = {
-  apiName: 'recordCultureEntry',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'record-culture-entry',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
